@@ -1,0 +1,10 @@
+{
+  "id": "zettel-doto",
+  "name": "Zettel Doto",
+  "version": "1.6.0",
+  "minAppVersion": "1.7.2",
+  "description": "Botones para trabajar con el método de Bob Doto: códigos automáticos, conexiones con su porqué, agenda y repaso de notas fugaces.",
+  "author": "tinker-net",
+  "authorUrl": "https://github.com/tinker-net",
+  "isDesktopOnly": false
+}
