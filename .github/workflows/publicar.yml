@@ -1,0 +1,28 @@
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unir y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for parte in src/*.js; do cat "$parte"; echo; done > main.js
+          node --check main.js
+          version=$(node -p "require('./manifest.json').version")
+          mkdir zettel-doto
+          cp main.js manifest.json zettel-doto/
+          zip -r zettel-doto.zip zettel-doto
+          gh release create "$version" main.js manifest.json zettel-doto.zip --target "$GITHUB_SHA" --title "$version" --generate-notes
